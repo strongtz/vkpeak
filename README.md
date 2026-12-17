@@ -81,6 +81,13 @@ Available scenario names:
 - copy-h2d
 - copy-d2h
 - copy-d2d
+- global-read
+
+Run `vkpeak global-read` to measure peak global memory read bandwidth in GB/s (10^9 bytes/s).
+The compute shader reads a buffer of up to 128 MiB in coalesced `vec4` loads.
+Each invocation reduces 32 vectors to one scalar. Only the input bytes count towards
+the score. After one warm-up, vkpeak reports the fastest of 50 dispatches, including
+submission and wait time. The separate `copy-d2d` scenario reports bytes copied per second.
 
 For the 6-bit scenarios, `fp6-matrix` means E2M3 and `bf6-matrix` means E3M2. OCP names both encodings FP6; `bf6` is used here as a convenient range-oriented counterpart to `fp6`.
 
